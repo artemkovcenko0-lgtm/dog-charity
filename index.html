@@ -25,19 +25,24 @@
   
   /* Переключение вкладок на чистом CSS */
   .tabs input[type="radio"] { display: none; }
-  .tab-labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-  .tab-labels label { padding: 10px 4px; border: 2px solid #ddd; background: #fafafa; border-radius: 8px; font-weight: bold; cursor: pointer; text-align: center; font-size: 0.85rem; }
-  #r-erip:checked ~ .tab-labels label[for="r-erip"],
+  .tab-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .tab-labels label { padding: 12px 6px; border: 2px solid #ddd; background: #fafafa; border-radius: 8px; font-weight: bold; cursor: pointer; text-align: center; font-size: 0.9rem; }
   #r-card:checked ~ .tab-labels label[for="r-card"],
   #r-usdt:checked ~ .tab-labels label[for="r-usdt"] { border-color: #ff7a00; background: #fff3e6; color: #ff7a00; }
   .panel { display: none; background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 16px; font-size: 0.92rem; }
-  #r-erip:checked ~ .p-erip,
   #r-card:checked ~ .p-card,
   #r-usdt:checked ~ .p-usdt { display: block; }
 
   .req { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border: 1px solid #ddd; padding: 10px; border-radius: 8px; margin-top: 8px; font-family: monospace; font-size: 0.9rem; word-break: break-all; }
   .cbtn { background: #2d2d2d; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-family: sans-serif; flex-shrink: 0; }
   .submit { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 6px; }
+
+  /* Блок благодарности и Telegram */
+  .thanks-box { display: none; background: #eefbf3; border: 2px solid #28a745; border-radius: 12px; padding: 18px; margin-top: 16px; text-align: center; }
+  .thanks-box h3 { color: #1e7e34; margin-bottom: 8px; font-size: 1.15rem; }
+  .thanks-box p { font-size: 0.92rem; color: #2d2d2d; margin-bottom: 14px; }
+  .tg-btn { background: #24A1DE; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: bold; display: inline-block; width: 100%; font-size: 0.95rem; }
+
   footer { text-align: center; padding: 20px; background: #2d2d2d; color: #aaa; margin-top: 40px; font-size: 0.85rem; }
 </style>
 </head>
@@ -79,7 +84,7 @@
 
   <div class="box" id="donate">
     <h2>Сделать пожертвование</h2>
-    <form onsubmit="alert('Спасибо за помощь хвостикам!'); return false;">
+    <form onsubmit="document.getElementById('thanks').style.display='block'; return false;">
       <label class="title">Кому помочь:</label>
       <select>
         <option>На общие нужды приюта</option>
@@ -93,22 +98,12 @@
 
       <label class="title">Способ перевода:</label>
       <div class="tabs">
-        <input type="radio" name="pay" id="r-erip" checked>
-        <input type="radio" name="pay" id="r-card">
+        <input type="radio" name="pay" id="r-card" checked>
         <input type="radio" name="pay" id="r-usdt">
 
         <div class="tab-labels">
-          <label for="r-erip">🇧🇾 ЕРИП</label>
-          <label for="r-card">🌍 Карта</label>
-          <label for="r-usdt">💎 USDT</label>
-        </div>
-
-        <div class="panel p-erip">
-          <p><strong>Путь в ЕРИП:</strong><br>Благотворительность → Защита животных → Лапа Помощи</p>
-          <div class="req">
-            <span id="t1">4785921</span>
-            <button type="button" class="cbtn" onclick="navigator.clipboard.writeText(document.getElementById('t1').innerText);this.innerText='Готово!'">Копировать</button>
-          </div>
+          <label for="r-card">🌍 Международная карта</label>
+          <label for="r-usdt">💎 USDT (TRC-20)</label>
         </div>
 
         <div class="panel p-card">
@@ -130,6 +125,12 @@
 
       <input type="text" placeholder="Ваше имя (необязательно)">
       <button type="submit" class="btn submit">Я перевёл(а) пожертвование</button>
+
+      <div class="thanks-box" id="thanks">
+        <h3>Спасибо огромное за вашу доброту! 🐾</h3>
+        <p>Каждый рубль помогает спасти жизнь хвостикам. Пожалуйста, отправьте чек или скриншот перевода в наш Telegram, чтобы мы внесли его в открытый отчёт и поблагодарили вас лично:</p>
+        <a href="https://t.me" target="_blank" class="tg-btn">📲 Отправить чек в Telegram</a>
+      </div>
     </form>
   </div>
 </div>
